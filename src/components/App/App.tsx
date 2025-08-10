@@ -1,6 +1,6 @@
 import CafeInfo from '../CafeInfo/CafeInfo';
 import css from './App.module.css';
-import type { Votes } from '../../types/votes';
+import type { Votes, VoteType } from '../../types/votes';
 import { useState } from 'react';
 import VoteOptions from '../VoteOptions/VoteOptions';
 import VoteStats from '../VoteStats/VoteStats';
@@ -15,7 +15,7 @@ const initVotes: Votes = {
 export default function App() {
     const [votes, setVotes] = useState<Votes>(initVotes);
 
-    const handleVote = (key: keyof Votes) => {
+    const handleVote = (key: VoteType) => {
         setVotes({ ...votes, [key]: votes[key] + 1 });
     };
 
